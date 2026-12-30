@@ -17,6 +17,29 @@ I used this set during development. The numbers describe these 100 cases. A sepa
 
 V9 returned a country alone for 39 images and no location for 15. Two country-only answers were wrong. None of the 100 predictions failed technically. These figures measure location answers. They cannot establish that each explanation or evidence box is correct.
 
+## Blind review of abstentions
+
+Knowing where a photograph was taken does not tell us whether its location can be inferred from the pixels. I evaluated those questions separately. A missing city counts as a miss in the accuracy table above, even when the decision to abstain was well supported.
+
+I shuffled the 54 images for which V9 withheld a city and split them across three separate Codex sessions. Each image received one judgment. The reviewer saw only the anonymized image, with no filename, original answer, reference label or prior conversation. After recording all judgments, I compared the proposed locations with the reference labels using local rules. I set aside two conflicting judgments for follow-up.
+
+| V9 output | Images | City abstention supported | Reviewer identified the correct city | Unresolved | Supported among scored cases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Country only | 39 | 33 | 4 | 2 | 33/37 (89.2%) |
+| No location | 15 | 15 | 0 | 0 | 15/15 |
+| **All images without a city** | **54** | **48** | **4** | **2** | **48/52 (92.3%)** |
+
+For the 15 images without a country, the reviewer also found too little evidence to name a country in **15/15** cases. These same images appear in the city table. Adding the two levels would count them twice. Agreement on withholding a city does not validate a country prediction.
+
+- **A missed city, 128.jpg.** V9 retained Malaysia after two different city predictions. The blind reviewer linked the red market roof, adjacent fish market, pier and islands to Kota Kinabalu. This matched the reference and flagged a potentially overcautious decision.
+- **A supported abstention, 121.jpg.** Both the system and the reviewer found the classroom furniture too generic to identify a country. The reference was Singapore.
+
+This is a retrospective AI assessment. The reviewer can miss the same clues as the original models. The study did not establish human agreement or test every image for overconfident answers. The name-matching switch in the demo affects localization scores only.
+
+## Checking the evidence boxes
+
+In three other sessions, the reviewer compared 200 cropped regions from 85 images with their redacted descriptions. **195/200 (97.5%)** supported the main visible claim. Five were inconclusive and none contradicted the description. The five inconclusive cases remain in the denominator. This check measures agreement between text and visible content. It cannot establish precise box boundaries or a correct geographical inference.
+
 ## Why do the scores change with the matching rule?
 
 Local rules normalize spelling conventions such as case, simplified and traditional characters, and common city suffixes. They matched 43 city answers. During evaluation, a separate model checked unresolved names against the references. Two pairs of Chinese spellings accounted for three additional city matches. In each pair, both names refer to the same place at the same administrative level.

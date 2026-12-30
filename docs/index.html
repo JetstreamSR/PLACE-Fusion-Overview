@@ -157,6 +157,50 @@ dialog .clue{max-width:850px;padding-bottom:0}
  .toolbar .segment button{padding:5px 7px}.brand{font-size:16px}.lang{padding:0}.lang button{padding:6px 8px}
  .brand svg{width:30px;height:30px}.confidence{font-size:11px}.tile{padding:2px 9px}
 }
+.audit{margin-top:16px;padding:20px 23px}
+.audit .stat-top{margin-bottom:12px}
+.audit .segment button{white-space:normal}
+.audit p{font-size:14px}
+.audit-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px}
+.audit-stat{display:flex;gap:13px;align-items:center}
+.audit-stat strong{color:var(--green);font-size:34px;letter-spacing:-.035em;line-height:1.25}
+.audit-stat p{font-weight:600;line-height:1.35}
+.audit .bar-chart{height:12px;margin:15px 0 10px}
+.audit .bar-chart i{background:var(--green)}
+.audit .bar-chart i:nth-child(2){background:#c6722d}
+.audit .bar-chart i:nth-child(3){background:#94a5ae}
+.legend{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.legend b{color:var(--ink);font-size:14px}
+.legend i{display:block;width:9px;height:9px;border-radius:3px;background:var(--green)}
+.legend span:nth-child(2) i{background:#c6722d}
+.legend span:nth-child(3) i{background:#94a5ae}
+.audit .tiny,.blind-card p{font-size:13px}
+.audit-cases{padding-left:22px;border-left:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.audit-cases button{display:flex;gap:12px;justify-content:flex-start;text-align:left;padding:8px;background:#f4f8f8}
+.audit-cases button:hover{background:#e5f3ee}
+.audit-cases img{width:62px;height:47px;object-fit:cover;border-radius:5px}
+.audit-cases button b,.audit-cases button small{display:block}
+.audit-cases button small{margin-top:3px;color:var(--soft);font-size:12.5px;font-weight:450}
+.audit-cases svg{margin-left:auto;color:var(--green)}
+.audit details{border-top:1px solid #e4ecee;margin-top:17px;padding-top:12px}
+.audit details p{max-width:105ch}
+.blind-card{background:#eef7f4;border-radius:9px;padding:12px 13px;margin-top:14px}
+.blind-card.caution{background:#fff4e8}
+.blind-card h3{font-size:14px;color:var(--green)}
+.blind-card.caution h3{color:#924509}
+.blind-card p{margin-top:5px}
+.blind-card button{color:var(--green);padding:4px 0 0;font-size:13px;margin-top:5px}
+@media(max-width:900px){
+ .audit-grid{grid-template-columns:minmax(0,1fr);gap:17px}
+ .audit-cases{padding:0;border:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .audit-cases h3{grid-column:1/-1}
+}
+@media(max-width:745px){
+ .audit{padding:14px}.audit .segment{width:100%}.audit .segment button{flex:1;align-self:stretch;white-space:normal;padding:6px 4px}
+ .audit-stat strong{font-size:30px}
+ .audit-cases{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -168,7 +212,7 @@ dialog .clue{max-width:850px;padding-bottom:0}
 'use strict';
 const saved=JSON.parse(document.getElementById('records').textContent);
 const $=s=>document.getElementById(s);
-const S={lang:'en',page:'cases',i:0,boxes:[1,1,0],saved:true,original:[false,false,false]};
+const S={group:0,auditDetails:false,lang:'en',page:'cases',i:0,boxes:[1,1,0],saved:true,original:[false,false,false]};
 const langPref='place-fusion-demo.language';
 try { if (localStorage.getItem(langPref)==='zh') S.lang='zh'; } catch {}
 const T=(en,zh)=>S.lang==='en'?en:zh;
@@ -215,8 +259,48 @@ function review(){
  const reasoning='<div class="reason"><h3>'+m.title+'</h3><p>'+m.why+'</p></div>';
  const candidates='<div class="model"><h3>'+T('Independent predictions','两路独立预测')+'</h3>'+['Qwen4-Max','Kimi-K3.1-Pro'].map((name,j)=>'<div class="row"><span>'+name+'</span><strong>'+m.candidates[j]+(i===2?'':' · '+rec.candidate_scores[j]+'%')+'</strong></div>').join('')+'</div>';
  const original='<details id="orig" '+(S.original[i]?'open':'')+'><summary>'+T('Original rationale in Chinese','查看原始定位依据')+'</summary><p lang="zh-CN">'+H(rec.raw)+'</p></details>';
- const detail='<article class="panel verdict"><h2 style="display:flex;align-items:center;justify-content:space-between">'+T('Fusion result','融合结论')+'<span class="tiny" style="font-weight:500">'+rec.file+'</span></h2>'+verdict+reasoning+candidates+original+'</article>';
+ const detail='<article class="panel verdict"><h2 style="display:flex;align-items:center;justify-content:space-between">'+T('Fusion result','融合结论')+'<span class="tiny" style="font-weight:500">'+rec.file+'</span></h2>'+verdict+reasoning+candidates+blindComment(i)+original+'</article>';
  return heading(T('Review the evidence','核对定位依据'),T('Choose one of three images and inspect the visual clues behind the location estimate.','选择三张示例中的一张，对照证据框、候选地点和融合结论。'))+'<section class="workspace">'+rail+photo+detail+'</section>';
+}
+function blindComment(i){
+ if(!i) return '';
+ const missed=i===1;
+ const title=missed?T('Blind AI review · Possible missed city','AI 盲审 · 可能漏判城市'):T('Blind AI review · Abstention supported','AI 盲审 · 支持拒答');
+ const comment=missed?
+  T('Without seeing the prediction or reference, the reviewer identified Kota Kinabalu from the red market roof, neighbouring fish market, pier and offshore islands. The city matched the reference.','盲审时看不到原预测和答案。审核模型根据红顶市场、相邻鱼市、突堤和近海岛屿认出亚庇，与参考答案一致。'):
+  T('The reviewer also found no distinctive landmark or readable place name. The reference says Singapore, but the room alone gave neither system enough to identify it.','盲审也未找到可识别的地标或地名。参考答案是新加坡，但两次看图都无法仅凭室内陈设确认地点。');
+ return '<div class="blind-card'+(missed?' caution':'')+'"><h3>'+title+'</h3><p>'+comment+'</p>'+button('audit',T('View blind review results','查看 54 张盲审统计')+icon('arrow',15),null)+'</div>';
+}
+function auditPanel(){
+ const groups=[
+  [T('All 54','全部 54'),48,4,2],
+  [T('Country only 39','仅国家 39'),33,4,2],
+  [T('No location 15','完全拒答 15'),15,0,0]
+ ];
+ const [,supported,missed,pending]=groups[S.group];
+ const scored=supported+missed;
+ const pct=Number((100*supported/scored).toFixed(1))+'%';
+ const tabs=groups.map(([label],i)=>button('group'+i,label,S.group===i)).join('');
+ const labels=[T('Supported','支持拒答'),T('Correct city found','盲审认出城市'),T('Unresolved','待复核')];
+ const counts=[supported,missed,pending];
+ const bar=counts.map(n=>n?'<i style="flex:'+n+'"></i>':'').join('');
+ const legend=counts.map((n,i)=>'<span><i></i>'+labels[i]+' <b>'+n+'</b></span>').join('');
+ const explain=[
+  T('V9 withheld the city on 54 images. Blind AI review found four correct cities. Two reviews conflicted with the reference and were excluded from the rate.','V9 有 54 张未报城市。盲审认出 4 张的正确城市，另有 2 张的盲审地名与答案不符，未计入比例。'),
+  T('Of 39 country-only answers, 37 could be scored. This check concerns the missing city. Two of the 39 country predictions were wrong.','39 张只报国家，其中 37 张可判定。此处只评估不报城市是否合理。39 张中仍有 2 张国家判断错误。'),
+  T('On all 15 images, neither V9 nor the reviewer identified a country. They count toward both city and country abstentions.','这 15 张图，V9 和盲审均未能认出国家。它们同时属于国家拒答和城市拒答。')
+ ][S.group];
+ const rows=[
+  [1,T('Possible missed city','可能漏判城市'),T('The market in Kota Kinabalu','亚庇的海滨市场')],
+  [2,T('Abstention supported','盲审支持拒答'),T('A seminar room in Singapore','新加坡的会议室')]
+ ];
+ const cases=rows.filter(([i])=>!S.group||i===S.group).map(([i,title,desc])=>button('auditcase'+i,'<img data-photo="'+i+'" alt=""><span><b>'+title+'</b><small>'+desc+'</small></span>'+icon('arrow'),null)).join('');
+ const details=T('I shuffled the images and split them across three separate AI sessions. Each image was judged once, with no filename, prediction or answer visible. I checked the judgments against reference labels afterwards. A withheld city still counts as a miss in city accuracy. Human validation is pending.','54 张匿名图打乱后分给三个独立的 AI 会话，每图只判断一次。盲审时看不到文件名、原预测和答案，结束后再对照标注。即使拒答合理，城市准确率仍按未命中计算。尚无独立人工验证。');
+ const crops=T('A separate AI check found that 195 of 200 crops (97.5%) supported their descriptions. Five were inconclusive. This tests what is visible inside each box. Box boundaries and location accuracy require separate checks.','另一次 AI 核验中，200 个证据框有 195 个（97.5%）支持对应描述，5 个无法确认。此项只核对框中可见内容，框的边界和定位准确性需要另外验证。');
+ return '<section class="panel audit" id="audit" aria-labelledby="auditTitle"><div class="stat-top"><h2 id="auditTitle" tabindex="-1">'+T('Was it reasonable to withhold the city?','不报城市，是否合理？')+'</h2><div class="segment" role="group" aria-label="'+T('Abstention group','拒答范围')+'">'+tabs+'</div></div>'+
+ '<div class="audit-grid"><div aria-live="polite"><div class="audit-stat"><strong>'+pct+'</strong><p>'+T('Blind AI review supported '+supported+' of '+scored+' scored decisions','可判定的 '+scored+' 张中，AI 盲审支持 '+supported+' 张拒答')+'</p></div><div class="bar-chart" aria-hidden="true">'+bar+'</div><div class="legend">'+legend+'</div><p class="tiny">'+explain+'</p></div>'+
+ '<div class="audit-cases"><h3>'+T('Inspect the evidence','对照原图与盲审意见')+'</h3>'+cases+'</div></div>'+
+ '<details id="auditDetails"'+(S.auditDetails?' open':'')+'><summary>'+T('How the blind review worked · 195 of 200 crops supported their descriptions','盲审方法与证据核验 · 195 / 200 个裁图支持描述')+'</summary><p>'+details+'</p><p>'+crops+'</p></details></section>';
 }
 function results(){
  const city=S.saved?46:43;
@@ -225,7 +309,7 @@ function results(){
  const labels=[T('City and country','国家与城市'),T('Country only','仅国家'),T('Insufficient evidence','证据不足')];
  const chart='<section class="panel"><h2>'+T('How specific were the predictions?','模型能定位到哪一级？')+'</h2><div class="bar-chart" aria-hidden="true"><i style="flex:46"></i><i style="flex:39"></i><i style="flex:15"></i></div>'+labels.map((str,i)=>'<div class="chart-label"><i class="dot'+(i+1)+'"></i>'+str+'<b>'+[46,39,15][i]+'</b></div>').join('')+'<p class="tiny">'+T('Two of the 39 country-only predictions were wrong.','39 张仅报国家的图片中，2 张国家判断错误。')+'</p></section>';
  const note='<section class="panel"><h2>'+T('Why do three city matches change?','为什么有三张的得分不同？')+'</h2><p class="body">'+T('The saved review accepted two Chinese spellings of Amarapura in one image and two spellings of Pattaya in two others. Each pair names the same city.','已保存的地名核对结果确认，1 张图片涉及阿玛拉普拉的异译，另 2 张涉及芭提雅的异译。每组名称都指向同一座城市。')+'</p><div class="chart-label"><span>Amarapura</span><b>021.jpg</b></div><div class="chart-label"><span>Pattaya</span><b>025.jpg · 071.jpg</b></div><p class="tiny">'+T('Both views use saved results. The scoring switch sends no data.','两种评分都取自已有记录。切换时不发送数据。')+'</p></section>';
- return heading(T('Evaluation on 100 images','百张开发集评估'),T('These figures cover the full development set. The review page shows three selected examples.','指标来自完整的 100 张开发集。逐图核对页仅展示其中三个案例。'))+scores+'<div class="explain">'+chart+note+'</div>';
+ return heading(T('Evaluation on 100 images','百张开发集评估'),T('These figures cover the full development set. The review page shows three selected examples.','指标来自完整的 100 张开发集。逐图核对页仅展示其中三个案例。'))+scores+auditPanel()+'<div class="explain">'+chart+note+'</div>';
 }
 function draw(key){
  document.documentElement.lang=T('en','zh-CN');
@@ -248,18 +332,28 @@ document.addEventListener('click',ev=>{
  if(code==='expand'){expand();return}
  if(code==='close'){$('viewer').close();return}
  if($('orig')) S.original[S.i]=$('orig').open;
+ if($('auditDetails')) S.auditDetails=$('auditDetails').open;
  const prior=S.page;
  if(code==='en'||code==='zh'){
   S.lang=code;
   try { localStorage.setItem(langPref,code) } catch {}
  }
  else if(code==='cases'||code==='eval')S.page=code;
+ else if(code==='audit'){S.group=0;S.page='eval'}
+ else if(/^group[0-2]$/.test(code))S.group=Number(code.slice(-1));
+ else if(/^auditcase[12]$/.test(code)){S.i=Number(code.slice(-1));S.page='cases'}
  else if(/^case[0-2]$/.test(code))S.i=Number(code.slice(-1));
  else if(/^box[0-3]$/.test(code))S.boxes[S.i]=Number(code.slice(-1));
  else if(code==='saved'||code==='local')S.saved=code==='saved';
  else if(code==='next'||code==='prev')S.i=(S.i+(code==='prev'?2:1))%3;
  draw(code);
- if(prior!==S.page)window.scrollTo(0,0);
+ if(code==='audit'){
+  $('auditTitle').focus({preventScroll:true});
+  $('audit').scrollIntoView({block:'center'});
+ }else if(prior!==S.page){
+  window.scrollTo(0,0);
+  if(code.startsWith('auditcase'))document.querySelector('[data-action="case'+S.i+'"]').focus({preventScroll:true});
+ }
 });
 draw();
 </script>

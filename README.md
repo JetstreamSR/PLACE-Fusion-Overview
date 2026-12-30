@@ -8,7 +8,7 @@ How much can a photograph tell us about a location? A ferry terminal sign can id
 
 I built a Python and Streamlit workbench to locate scenes in photographs for fraud investigations. I evaluated it on 100 images. Two vision-language models propose locations independently. A third inspects the scene before checking both proposals against the photograph and close-ups of their evidence.
 
-The full application processes batches, resumes interrupted runs and exports results to Excel. The read-only demo lets you inspect saved predictions without credentials or model calls.
+The full application processes batches, resumes interrupted runs and exports results to Excel. The read-only demo lets you inspect saved predictions and a blind AI review without credentials or model calls.
 
 ![PLACE-Fusion showing the ferry terminal sign in Batam, the evidence box and two candidate locations](assets/workbench-en.jpg)
 
@@ -19,12 +19,25 @@ The full application processes batches, resumes interrupted runs and exports res
 Open [`docs/index.html`](docs/index.html) in a browser. If you are viewing the file on GitHub, select **Download raw file** first. The file includes all three photos and the saved results, so it works offline.
 
 1. Open **148.jpg** and switch between **Original** and **Box 1**. Can you read the terminal sign?
-2. Choose **128.jpg**. The models proposed different cities. Inspect the evidence for each and see why the system kept only the country.
+2. Choose **128.jpg**. The two candidates disagreed. Compare the country-only result with the city that a blind reviewer identified.
 3. Choose **121.jpg**. The reference location is Singapore. Is there enough evidence in the room to identify it?
 
-Open **Evaluation** to see the results for all 100 images. Switch between **Local rules only** and **Saved name matches** to see how spelling variants affect three city matches. The predictions stay the same.
+In **Evaluation**, explore the abstentions or switch between **Local rules only** and **Saved name matches** to see how spelling variants affect three city matches. The predictions stay the same.
 
 English opens by default. Select **中文** to switch languages while keeping the current image and box. The English explanations summarize saved results. Expand the original rationale to read the model output in Chinese.
+
+## When was it reasonable to withhold a location?
+
+V9 gave no city for 54 of 100 images. I ran a retrospective blind AI review using shuffled images without filenames, predictions or reference answers. I checked the answers only after the review.
+
+| Decision | Supported by blind AI review | What the reviewer saw |
+| --- | ---: | --- |
+| Withhold the city | **48/52 (92.3%)** | The reviewer identified the correct city in four other cases. Two conflicting reviews remain unresolved and are excluded. |
+| Withhold the country | **15/15** | On all 15 images where V9 gave no location, the reviewer also found insufficient evidence for a country. |
+
+The 15 are part of the 54. A decision to withhold a city still counts as a miss in city accuracy. The review estimates how often the evidence justified abstaining. Human reviewers have yet to validate those judgments.
+
+In a separate check, **195 of 200 image crops** supported their descriptions. Five were inconclusive. [See the audit method and examples](guide/Evaluation.md#blind-review-of-abstentions).
 
 ## What changed in the experiment?
 
