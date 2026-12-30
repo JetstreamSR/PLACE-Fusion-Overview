@@ -4,21 +4,32 @@
 
 [简体中文](README.zh-CN.md) · [Run locally](#run-the-workbench) · [Offline demo](docs/index.html) · [Label template](data/answers.csv) · [Method](guide/Method.md) · [Evaluation](guide/Evaluation.md) · [Photo credits](guide/Images.md)
 
-How much can a photograph tell us about a location? A ferry terminal sign can identify a city. A waterfront may narrow the search to a country. An ordinary meeting room may give us too little to go on.
+I built PLACE-Fusion with Python and Streamlit to help fraud investigators locate the scene shown in a photograph. The platform identifies the country and city, highlights the evidence on the original image and suggests a district, town or street when the photo provides direct clues. It can also explain why the evidence is insufficient to name a location.
 
-I built a Python and Streamlit workbench to locate scenes in photographs for fraud investigations. I evaluated it on 100 images. Two vision-language models propose locations independently. A third inspects the scene before checking both proposals against the photograph and close-ups of their evidence.
+In the example below, the sign reads **Sekupang Ferry Terminal**. The sign and the waterfront building point to Batam, Indonesia. The terminal name also suggests Sekupang District, but the photograph gives no street address.
 
-The [Python application](app.py) processes batches, resumes interrupted runs and exports results to Excel. Try the three saved examples in the app or open the [standalone demo](docs/index.html) without installing Python. Both options work without API keys.
+Try the three saved examples in the [full app](app.py) or open the [standalone demo](docs/index.html) without installing Python. Neither demo requires an API key.
 
 ![PLACE-Fusion showing the ferry terminal sign in Batam, the evidence box and two candidate locations](assets/workbench-en.jpg)
 
 [Photo credits and licences](guide/Images.md) · The photographs illustrate location reasoning. No involvement in fraud is implied.
 
+## Key features
+
+| Feature | What you can do |
+|---|---|
+| Multi-model fusion | Compare two independent predictions with a third model’s review of the scene and supporting evidence. |
+| Local details | Check suggested districts, towns, streets or landmarks when the image provides direct clues. These leads are separate from country and city scores. |
+| Visual evidence | Inspect a sign or building inside its bounding box and compare the crop with the full image. |
+| Abstention | See why the system gives only a country or withholds a location when the evidence is insufficient. |
+| Automated evaluation | Compare predictions with your labels, inspect errors and check confidence calibration on held-out images. |
+| Batch processing | Resume interrupted runs, reuse compatible results and export predictions and review notes to Excel. |
+
 ## Try the three examples
 
 Open [`docs/index.html`](docs/index.html) in a browser. If you are viewing the file on GitHub, select **Download raw file** first. The file includes all three photos and the saved results, so it works offline.
 
-1. Open **148.jpg** and switch between **Original** and **Box 1**. Can you read the terminal sign?
+1. Open **148.jpg** and switch between **Original** and **Box 1**. Both models cited the same sign. The reviewer counted it once.
 2. Choose **128.jpg**. The two candidates disagreed. Compare the country-only result with the city that a blind reviewer identified.
 3. Choose **121.jpg**. The reference location is Singapore. Is there enough evidence in the room to identify it?
 
