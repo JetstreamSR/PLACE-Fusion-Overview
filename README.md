@@ -2,13 +2,13 @@
 
 **Predicting Locations by Assessing Cross-Model Evidence**
 
-[简体中文](README.zh-CN.md) · [Offline demo](docs/index.html) · [Method](guide/Method.md) · [Evaluation](guide/Evaluation.md) · [Photo credits](guide/Images.md)
+[简体中文](README.zh-CN.md) · [Run locally](#run-the-workbench) · [Offline demo](docs/index.html) · [Label template](data/answers.csv) · [Method](guide/Method.md) · [Evaluation](guide/Evaluation.md) · [Photo credits](guide/Images.md)
 
 How much can a photograph tell us about a location? A ferry terminal sign can identify a city. A waterfront may narrow the search to a country. An ordinary meeting room may give us too little to go on.
 
 I built a Python and Streamlit workbench to locate scenes in photographs for fraud investigations. I evaluated it on 100 images. Two vision-language models propose locations independently. A third inspects the scene before checking both proposals against the photograph and close-ups of their evidence.
 
-The full application processes batches, resumes interrupted runs and exports results to Excel. The read-only demo lets you inspect saved predictions and a blind AI review without credentials or model calls.
+The [Python application](app.py) processes batches, resumes interrupted runs and exports results to Excel. Try the three saved examples in the app or open the [standalone demo](docs/index.html) without installing Python. Both options work without API keys.
 
 ![PLACE-Fusion showing the ferry terminal sign in Batam, the evidence box and two candidate locations](assets/workbench-en.jpg)
 
@@ -25,6 +25,58 @@ Open [`docs/index.html`](docs/index.html) in a browser. If you are viewing the f
 In **Evaluation**, explore the abstentions or switch between **Local rules only** and **Saved name matches** to see how spelling variants affect three city matches. The predictions stay the same.
 
 English opens by default. Select **中文** to switch languages while keeping the current image and box. The English explanations summarize saved results. Expand the original rationale to read the model output in Chinese.
+
+## Run the workbench
+
+From the folder containing [app.py](app.py), create a Python 3.12 environment. On Windows, use `py -3.12` for the first command and `.\.venv\Scripts\Activate.ps1` for the second.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open the local address shown in the terminal. The app starts in English. Select **中文** in the header to switch languages. **Explore offline demo** opens three saved V9 predictions with evidence boxes, candidate comparisons, blind review and export. **History → Open demo** returns to them later. The sample scores cover three photos. The 100-image study below is reported in aggregate.
+
+### Run your own images
+
+1. Copy [`.env.example`](.env.example) to `.env` before starting the app. Fill in `DASHSCOPE_API_KEY` and `OPENAI_API_KEY`. Check the regional endpoint and model IDs against your account. The template records the experimental settings. Restart after changing them.
+2. In **New run**, paste a folder path and select **Load images**, or choose **Select images**. Pick **Multi-model fusion** or **Single model**. Read the data and cost notice before choosing **Confirm request**. Only send images you are authorized to share.
+3. Use **Evidence** to inspect a prediction. **Export Excel** offers a five-column file for scoring and a full workbook for restoring a run with the original images. Unhide the additional columns in Excel to inspect candidate records, boxes and usage. Manual review is optional.
+4. Choose **Evaluate** and supply your labels. To score an existing file, use **Evaluate a prediction file** on the home page. Local scoring needs no key. Online name checks, AI review and in-depth error analysis require separate confirmation.
+
+**History** saves progress after each image. When expanding a dataset, select **Reuse previous predictions → Full results** to skip compatible images. Choose **Independent predictions only** to rerun the reviewer. Leave calibration off initially. After scoring a labeled run, **Calibration** lets you check both halves in turn or fit a profile for new images.
+
+Live fusion sends processed images to DashScope and sends images, crops and anonymized predictions to OpenAI. The optional **Local Codex CLI** route still uses cloud processing and requires a separate sign-in. Metadata removal leaves text and faces visible. Keep `.env`, `runs/`, calibration profiles and exports private. The language switch changes the interface. New model rationales, stored place names and parts of the original reports can remain in Chinese.
+
+<details>
+<summary>Command line and offline tests</summary>
+
+Open the app demo once to create the local workbook. Then score those three examples without making requests.
+
+```bash
+python evaluate.py --predictions runs/demo-v9/results.xlsx --ground_truth data/answers.csv --use-saved-matches
+python -m unittest discover -s tests -t .
+```
+
+Run `python predict.py --help`, `python evaluate.py --help` or `python calibrate.py --help` for other options. Prediction uses paid services. The CLI defaults to a single model. Add `--fusion` for the two candidates and evidence review. The [location prompt](prompt.txt) and [review prompt](workbench/prompts/judge_fusion.txt) are versioned separately.
+
+</details>
+
+## Label your own images
+
+Save a copy of [answers.csv](data/answers.csv) outside the repository and replace its rows with your own labels. The [example images](data/images/) show how each filename maps to a row. The template uses the original Chinese labels.
+
+| image_name | country | city | scene_type |
+| --- | --- | --- | --- |
+| 148.jpg | 印度尼西亚 | 巴淡 | 社交转发照片 |
+| 128.jpg | 马来西亚 | 亚庇 | 通话背景照片 |
+| 121.jpg | 新加坡 | 新加坡 | 通话背景照片 |
+
+Keep the first three column names. Use one unique filename per row, including the extension. Enter the verified country and city, even when the model abstains. The optional `scene_type` groups results by scene. Record [image credits and location sources](guide/Images.md) separately.
+
+The full application reads a UTF-8 CSV or the first sheet of an XLSX file during evaluation. The offline demo only displays saved examples.
 
 ## When was it reasonable to withhold a location?
 
@@ -56,6 +108,6 @@ Compared with Qwen alone, V9 produced **13 fewer incorrect city leads** and **th
 
 ## Scope
 
-This repository includes a read-only demo with three examples, a description of the method and aggregate results for the 100-image development set.
+The scores above cover 100 development images. The repository includes the application source, prompts, tests, three labeled examples and aggregate evaluation results.
 
 The tool estimates the location of a visible scene. A location estimate alone cannot establish a person's whereabouts, identity or involvement in fraud. The examples are ordinary public photographs. [Sources and licences](guide/Images.md)

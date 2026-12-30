@@ -1,0 +1,433 @@
+[
+  {
+    "image_name": "148.jpg",
+    "image_sha256": "500efb8437be47328275d80b3810e0b4cc920d7f16586dbe01e1d646daecd9b6",
+    "country": "印度尼西亚",
+    "city": "巴淡市",
+    "confidence": 0.99,
+    "reasoning": "岸边固定立体字“SEKUPANG FERRY TERMINAL”明确标示现场码头名称，临水站房与石砌护岸相互印证。两路一致指向印度尼西亚巴淡市Sekupang区。E1与E2同源，仅计一次。码头名称不足以确定乡镇。",
+    "country_original": "Indonesia",
+    "city_original": "Batam",
+    "country_aliases": "[\"印尼\"]",
+    "city_aliases": "[\"巴淡\"]",
+    "geo_district": "Sekupang",
+    "geo_locality": "未知",
+    "geo_district_original": "Sekupang",
+    "geo_locality_original": "未知",
+    "translation_status": "部分失败",
+    "translation_warning": "预测的区县译名或层级未确认，已保留原文，请核对。候选 A的区县译名或层级未确认，已保留原文，请核对。候选 B的区县、具体地点译名或层级未确认，已保留原文，请核对。",
+    "model": "qwen4-max + kimi-k3.1-pro [high] → gpt-6.3-astra [CLI]",
+    "prompt_version": "d7e64233008f",
+    "evidence_details": "[{\"id\": 1, \"description\": \"黑色底座上的红白立体字清晰写着“SEKUPANG FERRY TERMINAL”。\", \"bbox\": [218, 645, 635, 722]}, {\"id\": 2, \"description\": \"可见沿岸延伸的石砌护坡、斜向沟槽及绿色水面。\", \"bbox\": [0, 685, 1000, 920]}, {\"id\": 3, \"description\": \"可见宽大屋檐、金属斜撑、白色圆柱及成排棕榈树，下沿可辨“SEKUPANG FERRY TERMINAL”。\", \"bbox\": [0, 75, 1000, 710]}]",
+    "translation_model": "gpt-6.3-astra",
+    "translation_version": "939f2148c827",
+    "translation_backend": "codex",
+    "translation_effort": "medium",
+    "retry_status": "未执行",
+    "review_status": "自动完成",
+    "network_retries": 0,
+    "format_retries": 0,
+    "fusion_a": {
+      "country": "印度尼西亚",
+      "city": "巴淡市",
+      "confidence": 0.95,
+      "reasoning": "画面前景固定标识牌清晰写着“SEKUPANG FERRY TERMINAL”，Sekupang（实鼓邦）为印度尼西亚廖内群岛省巴淡岛（Batam）上的渡轮码头区，建筑为临水现代码头航站楼，配椰子树与石砌护岸，与Sekupang渡轮码头场景一致。标识为现场固定站名，非叠字或目的地指示，可据此定位国家与城市。",
+      "country_original": "Indonesia",
+      "city_original": "Batam",
+      "country_aliases": "[\"印尼\"]",
+      "city_aliases": "[\"巴淡\"]",
+      "geo_district": "Sekupang",
+      "geo_locality": "未知",
+      "geo_district_original": "Sekupang",
+      "geo_locality_original": "未知",
+      "translation_status": "部分失败",
+      "model": "qwen4-max",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[{\"id\": 1, \"description\": \"红色与白色立体字站名标识“SEKUPANG FERRY TERMINAL”\", \"bbox\": [218, 645, 635, 722]}, {\"id\": 2, \"description\": \"临水现代钢结构顶棚码头航站楼建筑与白色立柱\", \"bbox\": [0, 75, 1000, 710]}, {\"id\": 3, \"description\": \"岸边石砌护坡与前方海水，表明为滨海渡轮码头\", \"bbox\": [0, 685, 1000, 920]}]",
+      "image_sha256": "500efb8437be47328275d80b3810e0b4cc920d7f16586dbe01e1d646daecd9b6",
+      "reused": true
+    },
+    "fusion_b": {
+      "country": "印度尼西亚",
+      "city": "巴淡市",
+      "confidence": 0.98,
+      "reasoning": "画面中的大型立体标识明确写有“SEKUPANG FERRY TERMINAL”。该码头位于印度尼西亚巴淡市Sekupang区；建筑紧邻水岸，空间特征与渡轮码头相符，未见其他合理地点的线索。",
+      "country_original": "Indonesia",
+      "city_original": "Batam",
+      "country_aliases": "[\"印尼\"]",
+      "city_aliases": "[\"巴淡\"]",
+      "geo_district": "Sekupang",
+      "geo_locality": "Sekupang Ferry Terminal",
+      "geo_district_original": "Sekupang",
+      "geo_locality_original": "Sekupang Ferry Terminal",
+      "translation_status": "部分失败",
+      "model": "kimi-k3.1-pro [high]",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[{\"id\": 1, \"description\": \"建筑前的红白色立体字标识可辨为“SEKUPANG FERRY TERMINAL”。\", \"bbox\": [218, 642, 635, 719]}]",
+      "image_sha256": "500efb8437be47328275d80b3810e0b4cc920d7f16586dbe01e1d646daecd9b6",
+      "reused": true
+    },
+    "fusion_audit": {
+      "decision": "采纳 A",
+      "candidate": "A",
+      "level": "城市级",
+      "reviews": [
+        {
+          "ref": "E1",
+          "verdict": "支持",
+          "reason": "黑色底座上的红白立体字清晰写着“SEKUPANG FERRY TERMINAL”。",
+          "source": "A",
+          "id": 1
+        },
+        {
+          "ref": "E2",
+          "verdict": "支持",
+          "reason": "红色“SEKUPANG”和白色“FERRY TERMINAL”完整可辨，与E1为同一招牌。",
+          "source": "B",
+          "id": 1
+        },
+        {
+          "ref": "E3",
+          "verdict": "支持",
+          "reason": "可见沿岸延伸的石砌护坡、斜向沟槽及绿色水面。",
+          "source": "A",
+          "id": 3
+        },
+        {
+          "ref": "E4",
+          "verdict": "支持",
+          "reason": "可见宽大屋檐、金属斜撑、白色圆柱及成排棕榈树，下沿可辨“SEKUPANG FERRY TERMINAL”。",
+          "source": "A",
+          "id": 2
+        }
+      ],
+      "selected": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "risk_code": "none",
+      "risk_reason": "无",
+      "district_ref": "E1",
+      "observations": {
+        "scene": "前景为水面，岸边有石砌斜坡和红白字招牌，后方是一排棕榈树及带宽大屋檐、圆柱和玻璃外墙的建筑。",
+        "observations": [
+          {
+            "ref": "E1",
+            "observation": "黑色底座上排列大写立体字，左侧红色“SEKUPANG”，右侧白色“FERRY TERMINAL”。"
+          },
+          {
+            "ref": "E2",
+            "observation": "招牌从左至右为红色“SEKUPANG”和白色“FERRY TERMINAL”，下方有黑色底座。"
+          },
+          {
+            "ref": "E3",
+            "observation": "石砌斜坡沿岸横向延伸，右侧有斜向下的沟槽，下方为绿色水面，上缘红白文字残缺。"
+          },
+          {
+            "ref": "E4",
+            "observation": "宽大屋檐下有多根圆柱及斜撑，建筑前排列多棵棕榈树，下沿可辨“SEKUPANG FERRY TERMINAL”。"
+          }
+        ]
+      },
+      "version": "e2b4e29622f6",
+      "judge": "gpt-6.3-astra",
+      "backend": "codex",
+      "effort": "ultra",
+      "model_a": "qwen4-max",
+      "model_b": "kimi-k3.1-pro [high]",
+      "calls": [],
+      "carried_from": "demo-v9",
+      "source_image_name": "148.jpg"
+    },
+    "input_tokens": 0,
+    "fusion_a_input_tokens": 0,
+    "fusion_b_input_tokens": 0,
+    "judge_input_tokens": 0,
+    "translation_input_tokens": 0,
+    "output_tokens": 0,
+    "fusion_a_output_tokens": 0,
+    "fusion_b_output_tokens": 0,
+    "judge_output_tokens": 0,
+    "translation_output_tokens": 0,
+    "seconds": 0,
+    "translation_seconds": 0
+  },
+  {
+    "image_name": "128.jpg",
+    "image_sha256": "cbbfead1e7f5a04ce338250d944e3f1586a6985c70f4abe5fbbb0de54a7514a2",
+    "country": "马来西亚",
+    "city": "未知",
+    "confidence": 0.71,
+    "reasoning": "两路国家判断均为 Malaysia。橙红色“2,000 GB”“5G”广告样式结合滨水建筑、停车区和港湾环境，倾向马来西亚。B 的建筑及海湾描述与画面较吻合，但无法确认该建筑为山打根中央市场。A 所称“SEBERANG”和“RM”均无法核实，海湾山形也不足以区分两座候选城市，故仅保留国家。",
+    "country_original": "Malaysia",
+    "city_original": "未知",
+    "country_aliases": "[]",
+    "city_aliases": "[]",
+    "geo_district": "未知",
+    "geo_locality": "未知",
+    "geo_district_original": "未知",
+    "geo_locality_original": "未知",
+    "translation_status": "成功",
+    "translation_warning": "候选 A的区县译名或层级未确认，已保留原文，请核对。",
+    "model": "qwen4-max + kimi-k3.1-pro [high] → gpt-6.3-astra [CLI]",
+    "prompt_version": "d7e64233008f",
+    "evidence_details": "[{\"id\": 1, \"description\": \"橙红色竖幅广告上方可辨“2,000 GB”，下方有白色“5G”及一名穿橙色上衣的人物。\", \"bbox\": [823, 699, 887, 855]}, {\"id\": 2, \"description\": \"可见滨水长条形红顶建筑、屋面弯头状突出物、正面对称外楼梯及下方密集停放的车辆。\", \"bbox\": [522, 656, 1000, 872]}, {\"id\": 3, \"description\": \"开阔水面远处有两组山形轮廓，左侧较暗且独立，右侧山脊延伸至画面右端，水面可见数艘船只。\", \"bbox\": [0, 479, 1000, 566]}]",
+    "translation_model": "gpt-6.3-astra",
+    "translation_version": "939f2148c827",
+    "translation_backend": "codex",
+    "translation_effort": "medium",
+    "retry_status": "未执行",
+    "review_status": "待审核",
+    "network_retries": 0,
+    "format_retries": 0,
+    "fusion_a": {
+      "country": "马来西亚",
+      "city": "北海",
+      "confidence": 0.6,
+      "reasoning": "右侧广告牌含“5G”“2,000 GB”及马币“RM”字样，指向马来西亚；岸边建筑招牌可见马来文“MEDAN SELERA SEBERANG…”，Seberang 对应威省（Seberang Perai）一带。前景为带红色长屋顶的渡轮码头与停车场，隔海相望的岛屿丘陵符合从威省北海（Butterworth）眺望槟岛及槟威海峡的空间关系，故机位与目标同在北海。城市在北海与乔治市间仍有不确定，置信度中等。",
+      "country_original": "Malaysia",
+      "city_original": "Butterworth",
+      "country_aliases": "[]",
+      "city_aliases": "[]",
+      "geo_district": "Seberang Perai",
+      "geo_locality": "未知",
+      "geo_district_original": "Seberang Perai",
+      "geo_locality_original": "未知",
+      "translation_status": "部分失败",
+      "model": "qwen4-max",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[{\"id\": 1, \"description\": \"建筑招牌可见马来文“MEDAN SELERA SEBERANG…”字样\", \"bbox\": [255, 825, 325, 852]}, {\"id\": 2, \"description\": \"橙色广告牌含“5G”“2,000 GB”及马币“RM”价格字样\", \"bbox\": [822, 700, 888, 858]}, {\"id\": 3, \"description\": \"红色长屋顶渡轮码头建筑、栈桥与临海停车场，远处为海峡与岛屿丘陵\", \"bbox\": [525, 660, 1000, 870]}]",
+      "image_sha256": "cbbfead1e7f5a04ce338250d944e3f1586a6985c70f4abe5fbbb0de54a7514a2",
+      "reused": true
+    },
+    "fusion_b": {
+      "country": "马来西亚",
+      "city": "山打根",
+      "confidence": 0.72,
+      "reasoning": "红顶多层滨水市场、旁侧大型灰顶建筑、前方成片停车区，以及开阔海湾和远处山地岛屿的空间组合，与沙巴山打根中央市场一带及山打根湾景观较吻合。橙色广告牌可见“5G”“2,000GB”，可弱支持马来西亚，但不能单独确定城市。画面没有清晰可辨的固定地名，故区县和具体地点不作确定，城市判断仍保留不确定性。",
+      "country_original": "Malaysia",
+      "city_original": "Sandakan",
+      "country_aliases": "[]",
+      "city_aliases": "[]",
+      "geo_district": "未知",
+      "geo_locality": "未知",
+      "geo_district_original": "未知",
+      "geo_locality_original": "未知",
+      "translation_status": "成功",
+      "model": "kimi-k3.1-pro [high]",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[{\"id\": 1, \"description\": \"红顶长条形滨水建筑及其前方成片停车区\", \"bbox\": [522, 656, 1000, 872]}, {\"id\": 2, \"description\": \"开阔海湾及远处两组山地岛屿轮廓\", \"bbox\": [0, 479, 1000, 566]}, {\"id\": 3, \"description\": \"橙色广告牌上可见“2,000GB”和“5G”字样\", \"bbox\": [823, 699, 887, 855]}]",
+      "image_sha256": "cbbfead1e7f5a04ce338250d944e3f1586a6985c70f4abe5fbbb0de54a7514a2",
+      "reused": true
+    },
+    "fusion_audit": {
+      "decision": "仅国家",
+      "candidate": "B",
+      "level": "仅国家",
+      "reviews": [
+        {
+          "ref": "E1",
+          "verdict": "无法确认",
+          "reason": "深色斜向招牌上可见三组浅色大写拉丁字母，无法辨清“MEDAN SELERA SEBERANG…”的具体拼写。",
+          "source": "A",
+          "id": 1
+        },
+        {
+          "ref": "E2",
+          "verdict": "无法确认",
+          "reason": "橙红色广告牌可辨“2,000 GB”和“5G”，价格处小字模糊，无法确认“RM”。",
+          "source": "A",
+          "id": 2
+        },
+        {
+          "ref": "E3",
+          "verdict": "无法确认",
+          "reason": "框内可见红色长坡顶建筑、外楼梯和部分车辆，未见清晰的栈桥及远山，无法确认渡轮码头用途。",
+          "source": "A",
+          "id": 3
+        },
+        {
+          "ref": "E4",
+          "verdict": "支持",
+          "reason": "橙红色竖幅广告上方可辨“2,000 GB”，下方有白色“5G”及一名穿橙色上衣的人物。",
+          "source": "B",
+          "id": 3
+        },
+        {
+          "ref": "E5",
+          "verdict": "支持",
+          "reason": "可见滨水长条形红顶建筑、屋面弯头状突出物、正面对称外楼梯及下方密集停放的车辆。",
+          "source": "B",
+          "id": 1
+        },
+        {
+          "ref": "E6",
+          "verdict": "支持",
+          "reason": "开阔水面远处有两组山形轮廓，左侧较暗且独立，右侧山脊延伸至画面右端，水面可见数艘船只。",
+          "source": "B",
+          "id": 2
+        }
+      ],
+      "selected": [
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "risk_code": "none",
+      "risk_reason": "无",
+      "observations": {
+        "scene": "高处俯瞰港湾，近处停满车辆，左侧为灰顶蓝墙建筑，右侧为带外楼梯的红顶建筑。右后方有码头，水面可见船只和航标，远处为山岭。",
+        "observations": [
+          {
+            "ref": "E1",
+            "observation": "深色招牌从左下向右上倾斜，有一行分成三组的浅色大写拉丁字母，具体拼写无法确认。"
+          },
+          {
+            "ref": "E2",
+            "observation": "橙红色竖幅广告牌，上方可辨“2,000 GB”，下方有白色“5G”和一名穿橙色上衣的长发人物，其余小字无法确认。"
+          },
+          {
+            "ref": "E3",
+            "observation": "红色坡顶建筑正面有两段向中央上方延伸的楼梯，右侧竖幅广告可辨“2,000 GB”和“5G”，底部有车辆。"
+          },
+          {
+            "ref": "E4",
+            "observation": "橙红色竖幅广告，上部写有“2,000 GB”，下部为白色“5G”及一名穿橙色上衣的长发人物，右下角小字无法确认。"
+          },
+          {
+            "ref": "E5",
+            "observation": "红顶建筑屋面有多个弯头状突出物，正面有对称外楼梯，右侧广告可辨“2,000 GB”和“5G”，侧墙文字无法确认。"
+          },
+          {
+            "ref": "E6",
+            "observation": "水面远处有左右两片山形轮廓，左侧较暗且独立，右侧山脊向画面右端延伸，水面可见数艘船只。"
+          }
+        ]
+      },
+      "version": "e2b4e29622f6",
+      "judge": "gpt-6.3-astra",
+      "backend": "codex",
+      "effort": "ultra",
+      "model_a": "qwen4-max",
+      "model_b": "kimi-k3.1-pro [high]",
+      "calls": [],
+      "carried_from": "demo-v9",
+      "source_image_name": "128.jpg"
+    },
+    "input_tokens": 0,
+    "fusion_a_input_tokens": 0,
+    "fusion_b_input_tokens": 0,
+    "judge_input_tokens": 0,
+    "translation_input_tokens": 0,
+    "output_tokens": 0,
+    "fusion_a_output_tokens": 0,
+    "fusion_b_output_tokens": 0,
+    "judge_output_tokens": 0,
+    "translation_output_tokens": 0,
+    "seconds": 0,
+    "translation_seconds": 0
+  },
+  {
+    "image_name": "121.jpg",
+    "image_sha256": "727ae3ca3f51fd5756bbb15b23cc0bb79d77d093274674ab8983c1fc3f6a1e12",
+    "country": "未知",
+    "city": "未知",
+    "confidence": 0,
+    "reasoning": "画面仅见通用培训室座椅、显示屏、白色墙板及窗户，无可辨地名、文字标识或独特地标。两路均无有效证据框，无法判断国家或城市。",
+    "country_original": "未知",
+    "city_original": "未知",
+    "country_aliases": "[]",
+    "city_aliases": "[]",
+    "geo_district": "未知",
+    "geo_locality": "未知",
+    "geo_district_original": "未知",
+    "geo_locality_original": "未知",
+    "translation_status": "无需翻译",
+    "model": "qwen4-max + kimi-k3.1-pro [high] → gpt-6.3-astra [CLI]",
+    "prompt_version": "d7e64233008f",
+    "evidence_details": "[]",
+    "translation_model": "gpt-6.3-astra",
+    "translation_version": "939f2148c827",
+    "translation_backend": "codex",
+    "translation_effort": "medium",
+    "retry_status": "未执行",
+    "review_status": "待审核",
+    "network_retries": 0,
+    "format_retries": 0,
+    "fusion_a": {
+      "country": "未知",
+      "city": "未知",
+      "confidence": 0.1,
+      "reasoning": "画面为室内培训/会议场景，成排带写字板的折叠培训椅、白墙及两台支架显示屏，无任何可辨文字、店招、路牌或独特地标，缺乏地理区分线索，无法判定国家与城市。",
+      "country_original": "未知",
+      "city_original": "未知",
+      "country_aliases": "[]",
+      "city_aliases": "[]",
+      "geo_district": "未知",
+      "geo_locality": "未知",
+      "geo_district_original": "未知",
+      "geo_locality_original": "未知",
+      "translation_status": "无需翻译",
+      "model": "qwen4-max",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[]",
+      "image_sha256": "727ae3ca3f51fd5756bbb15b23cc0bb79d77d093274674ab8983c1fc3f6a1e12",
+      "reused": true
+    },
+    "fusion_b": {
+      "country": "未知",
+      "city": "未知",
+      "confidence": 0.1,
+      "reasoning": "画面仅显示通用会议或培训室场景，有带写字板的座椅、两台支架式显示器和窗户；无可辨地名、文字标识、独特地标或室外环境，无法据此判断国家或城市。",
+      "country_original": "未知",
+      "city_original": "未知",
+      "country_aliases": "[]",
+      "city_aliases": "[]",
+      "geo_district": "未知",
+      "geo_locality": "未知",
+      "geo_district_original": "未知",
+      "geo_locality_original": "未知",
+      "translation_status": "无需翻译",
+      "model": "kimi-k3.1-pro [high]",
+      "prompt_version": "d7e64233008f",
+      "evidence_details": "[]",
+      "image_sha256": "727ae3ca3f51fd5756bbb15b23cc0bb79d77d093274674ab8983c1fc3f6a1e12",
+      "reused": true
+    },
+    "fusion_audit": {
+      "decision": "拒答",
+      "candidate": "无",
+      "level": "不可定位",
+      "reviews": [],
+      "selected": [],
+      "risk_code": "none",
+      "risk_reason": "无",
+      "observations": {
+        "scene": "室内铺灰色地毯，多排带轮座椅配有白色条缝靠背和黑色坐垫。后方两台显示屏分别立在左侧窗前和右侧白色墙板前。",
+        "observations": []
+      },
+      "version": "e2b4e29622f6",
+      "judge": "gpt-6.3-astra",
+      "backend": "codex",
+      "effort": "ultra",
+      "model_a": "qwen4-max",
+      "model_b": "kimi-k3.1-pro [high]",
+      "calls": [],
+      "carried_from": "demo-v9",
+      "source_image_name": "121.jpg"
+    },
+    "input_tokens": 0,
+    "fusion_a_input_tokens": 0,
+    "fusion_b_input_tokens": 0,
+    "judge_input_tokens": 0,
+    "translation_input_tokens": 0,
+    "output_tokens": 0,
+    "fusion_a_output_tokens": 0,
+    "fusion_b_output_tokens": 0,
+    "judge_output_tokens": 0,
+    "translation_output_tokens": 0,
+    "seconds": 0,
+    "translation_seconds": 0
+  }
+]

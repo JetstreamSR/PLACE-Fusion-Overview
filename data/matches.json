@@ -1,0 +1,52 @@
+{
+  "batch": "V9 demo",
+  "size": 3,
+  "config": {
+    "model": "gpt-6.3-astra",
+    "effort": "ultra",
+    "backend": "codex",
+    "version": "5ed8d133fcaf"
+  },
+  "answers": "0288da798b1e047edc8abaa2bb213c570bef3dcf05eced7151a92aff97932181",
+  "predictions": {},
+  "matches": [
+    {
+      "pair": [
+        "马来西亚",
+        "北海",
+        "马来西亚",
+        "亚庇",
+        "Malaysia",
+        "Butterworth",
+        [],
+        []
+      ],
+      "fusion": false,
+      "decision": {
+        "country": "相同",
+        "city": "不同",
+        "reason": "两者均在马来西亚，北海（Butterworth）与亚庇是不同城市。"
+      }
+    },
+    {
+      "pair": [
+        "马来西亚",
+        "山打根",
+        "马来西亚",
+        "亚庇",
+        "Malaysia",
+        "Sandakan",
+        [],
+        []
+      ],
+      "fusion": false,
+      "decision": {
+        "country": "相同",
+        "city": "不同",
+        "reason": "两者均在马来西亚，山打根与亚庇是不同城市。"
+      }
+    }
+  ],
+  "first_pass": "154a4a80cba1dee38a52115b6a4aa14e3bd8a5727c90090ae74cf62a7b20015e",
+  "sha256": "88c392de534621b7e7765c979473d736857e9ace555e0081f62f7c752a9cb499"
+}
