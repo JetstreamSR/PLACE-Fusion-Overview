@@ -1,0 +1,14 @@
+# This is a public showcase. Review new files individually before listing them here.
+*
+!/.gitignore
+!/README.md
+!/README.zh-CN.md
+!/assets/
+!/assets/workbench-en.jpg
+!/assets/workbench-zh.jpg
+!/docs/
+!/docs/index.html
+!/guide/
+!/guide/Method.md
+!/guide/Evaluation.md
+!/guide/Images.md
